@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from "clsx"
 import { twMerge } from "tailwind-merge"
+import { getCookie, setCookie, eraseCookie } from '@/lib/cookieManger';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -29,3 +30,17 @@ export const formatDateTime = (isoDateString: string): string => {
     hour12: true,
   }).format(date);
 };
+
+export const userId = (): string | null => {
+  return getCookie("user");
+}
+
+export const  token = (): string | null=> {
+  return getCookie("accessToken");
+}
+
+export const defaultHeaders =(): {Authorization: string} => {
+    return {
+      "Authorization": "Bearer " + token()
+    }
+  }

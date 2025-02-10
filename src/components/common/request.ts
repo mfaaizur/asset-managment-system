@@ -13,9 +13,10 @@ export const apiGet = async <T>(path: string, init?: RequestInit): Promise<T> =>
 export const apiPost = async <T>(path: string, data: {} | [], init?: RequestInit): Promise<T> => {
   const response = await apiFetch(path, {
     method: "POST",
+    mode: "no-cors",
     headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json'
+      Accept: '*/*',
+     'Content-Type': 'application/json',
     },
     body: JSON.stringify(data),
     ...init
