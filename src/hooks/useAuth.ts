@@ -12,10 +12,13 @@ export const useAuth = () => {
 
   useEffect(() => {
     const checkAuth = () => {
-      const authStatus = getCookie('isAuth') === 'true';
-      setIsAuthenticated(authStatus);
+      const accessToken = getCookie("accessToken");
+
+      if (accessToken) {
+        setIsAuthenticated(true);
+      }
       
-      if (authStatus && window.location.pathname === '/login') {
+      if (isAuthenticated && window.location.pathname === '/login') {
         window.location.href = '/'; // Force full page redirect
       } 
       
@@ -31,7 +34,7 @@ export const useAuth = () => {
       const isValid = await signIn(credentials);
 
       if (isValid) {
-        setCookie('isAuth', 'true');
+
         setIsAuthenticated(true);
         
         // Use window.location for a full page redirect
@@ -49,7 +52,8 @@ export const useAuth = () => {
   };
 
   const logout = () => {
-    eraseCookie('isAuth');
+    eraseCookie('accessToken');
+    eraseCookie('user');
     setIsAuthenticated(false);
     window.location.href = '/login'; // Force full page redirect
   };

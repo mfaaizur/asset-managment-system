@@ -1,18 +1,22 @@
 import { DataTable } from "@/components/ui/datatable";
-import { createLocationColumns } from "./EmployeeCloumns";
+import { createEmployeeColumns } from "./EmployeeCloumns";
 import { useEffect, useState } from "react";
+import { useEmployee } from "@/hooks/useEmployee";
 
 export const EmployeesTable = () => {
 
-  const columns = createLocationColumns();
+  const columns = createEmployeeColumns();
 
   const [Employees, setEmployees] = useState<any>([]);
+
+  const { getEmployee } = useEmployee();
 
   useEffect(() => {
     const fetchEmployees = async () => {
       try {
-        // const data = await getEmployee();
-        // setEmployees(data || []);
+         const data = await getEmployee();
+         //console.log(data, "employeeresponse");
+         setEmployees(data || []);
       } catch (error) {
         setEmployees([]);
       }
@@ -20,8 +24,6 @@ export const EmployeesTable = () => {
 
     fetchEmployees();
   }, []);
-
-
 
   const handleBatchUpdate = async (updatedRows: any[]) => {
     try {

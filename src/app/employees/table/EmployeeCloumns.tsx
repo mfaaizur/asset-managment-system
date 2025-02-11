@@ -1,8 +1,8 @@
 import { ColumnDef } from "@tanstack/react-table";
 
-export const createLocationColumns = (): ColumnDef<any>[] => [
+export const createEmployeeColumns = (): ColumnDef<any>[] => [
   {
-    accessorKey: "id",
+    accessorKey: "employeeId",
     header: "ID",
   },
   {

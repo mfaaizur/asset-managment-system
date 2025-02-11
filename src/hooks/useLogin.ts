@@ -20,7 +20,6 @@ export const useLogin = (): UseLoginHook => {
 
   const login = async (payload: loginPayload): Promise<boolean> => {
     try {
-      console.log('PAYLOAD', payload);
      const response: Response = await apiPost("/Auth/login", payload);
 
       setCookie('accessToken', response?.accessToken);

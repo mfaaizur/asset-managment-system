@@ -1,30 +1,54 @@
-export const apiFetch = (path: string, init?: RequestInit): Promise<Response> => fetch(process.env.NEXT_PUBLIC_API_URL + path, init);
+import { eraseCookie } from "@/lib/cookieManger";
+import { token } from "@/lib/utils";
 
-export const apiGet = async <T>(path: string, init?: RequestInit): Promise<T> => {
+export const apiFetch = (path: string, init?: RequestInit): Promise<Response> =>
+  fetch(process.env.NEXT_PUBLIC_API_URL + path, {
+    headers: {
+      Authorization: "Bearer " + token(),
+      "Content-Type": "application/json",
+    },
+    ...init,
+  }).catch((error) => {
+
+    throw error;
+  });
+
+export const apiGet = async <T>(
+  path: string,
+  init?: RequestInit
+): Promise<T> => {
   const response = await apiFetch(path, init);
- 
-  if (!response.ok) {
-    throw new Error(response.statusText)
-  }
- 
-  return response.json() as T;
-}
 
-export const apiPost = async <T>(path: string, data: {} | [], init?: RequestInit): Promise<T> => {
+  if (!response.ok) {
+    //console.log(['401'].includes(String(response.status)),"hamza")
+    if(['401'].includes(String(response.status))){
+      eraseCookie("accessToken")
+      window.location.href = "/login"
+    }
+    throw new Error(response.statusText);
+  }
+
+  return response.json() as T;
+};
+
+export const apiPost = async <T>(
+  path: string,
+  data: {} | [],
+  init?: RequestInit
+): Promise<T> => {
   const response = await apiFetch(path, {
     method: "POST",
-    mode: "no-cors",
-    headers: {
-      Accept: '*/*',
-     'Content-Type': 'application/json',
-    },
     body: JSON.stringify(data),
-    ...init
-  })
+    
+  });
 
   if (!response.ok) {
-    throw new Error(response.statusText)
+    if(['401'].includes(String(response.status))){
+      eraseCookie("accessToken")
+      window.location.href = "/login"
+    }
+    throw new Error(response.statusText);
   }
- 
+
   return response.json() as T;
-}
+};
