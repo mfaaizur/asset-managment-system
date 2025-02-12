@@ -8,10 +8,20 @@ export const apiFetch = (path: string, init?: RequestInit): Promise<Response> =>
       "Content-Type": "application/json",
     },
     ...init,
-  }).catch((error) => {
+  })
+  .then((response) => {
+    if (!response.ok) {
 
-    throw error;
+      if(['401'].includes(String(response.status))){
+        eraseCookie("accessToken")
+        window.location.href = "/login"
+      }
+
+      throw new Error(response.statusText);
+    }
+    return response;
   });
+  
 
 export const apiGet = async <T>(
   path: string,
@@ -19,14 +29,14 @@ export const apiGet = async <T>(
 ): Promise<T> => {
   const response = await apiFetch(path, init);
 
-  if (!response.ok) {
-    //console.log(['401'].includes(String(response.status)),"hamza")
-    if(['401'].includes(String(response.status))){
-      eraseCookie("accessToken")
-      window.location.href = "/login"
-    }
-    throw new Error(response.statusText);
-  }
+  // if (!response.ok) {
+  //   //console.log(['401'].includes(String(response.status)),"hamza")
+  //   if(['401'].includes(String(response.status))){
+  //     eraseCookie("accessToken")
+  //     window.location.href = "/login"
+  //   }
+  //   throw new Error(response.statusText);
+  // }
 
   return response.json() as T;
 };
@@ -42,13 +52,13 @@ export const apiPost = async <T>(
     
   });
 
-  if (!response.ok) {
-    if(['401'].includes(String(response.status))){
-      eraseCookie("accessToken")
-      window.location.href = "/login"
-    }
-    throw new Error(response.statusText);
-  }
+  // if (!response.ok) {
+  //   if(['401'].includes(String(response.status))){
+  //     eraseCookie("accessToken")
+  //     window.location.href = "/login"
+  //   }
+  //   throw new Error(response.statusText);
+  // }
 
   return response.json() as T;
 };
