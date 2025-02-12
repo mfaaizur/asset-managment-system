@@ -7,6 +7,13 @@ export const menus = [
     label: "Emlpoyees",
     path: "/employees",
   },
+  {
+    id: "departments",
+    icon: FilterIcon,
+    label: "Departments",
+    path: "/departments",
+
+  }
 ];
 
 export const getMenuById = (id: string) => {

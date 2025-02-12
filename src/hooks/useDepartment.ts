@@ -1,0 +1,54 @@
+import { apiPost, apiGet } from "@/components/common/request";
+import { useToast } from "@/components/ui/use-toast";
+
+interface UseDepartmentHook {
+  addDepartment: (data: any) => Promise<boolean>;
+  getDepartment: () => Promise<department>;
+}
+
+type department = {
+    departmentId: number;
+    departmentName: string;
+  };
+
+export const useDepartment = (): UseDepartmentHook => {
+  const { toast } = useToast();
+
+  const addDepartment = async (payload: any): Promise<boolean> => {
+    try {
+     const response: Response = await apiPost("/Department/add", payload);
+      //console.log(response,"response")
+
+      return true;
+
+    } catch (error) {
+        toast({
+            variant: "error",
+            description: "Error on add Department! Try again.",
+          });
+      return false;
+    }
+  };
+
+  const getDepartment = async (): Promise<department> => {
+    try {
+      const { response }: { response: department } = await apiGet("/Department/all");
+      //console.log(response, "employeeresponse");
+
+      return response;
+    } catch (error) {
+      toast({
+        variant: "error",
+        description: "Error on Get Department.",
+      });
+      return undefined as unknown as department;
+    }
+  };
+
+  return {
+    addDepartment,
+    getDepartment
+  };
+  
+};
+
