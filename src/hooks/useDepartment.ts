@@ -3,7 +3,7 @@ import { useToast } from "@/components/ui/use-toast";
 
 interface UseDepartmentHook {
   addDepartment: (data: any) => Promise<boolean>;
-  getDepartment: () => Promise<department>;
+  getDepartment: () => Promise<department[] | undefined>;
 }
 
 type department = {
@@ -30,10 +30,10 @@ export const useDepartment = (): UseDepartmentHook => {
     }
   };
 
-  const getDepartment = async (): Promise<department> => {
+  const getDepartment = async (): Promise<department[] | undefined> => {
     try {
-      const { response }: { response: department } = await apiGet("/Department/all");
-      //console.log(response, "employeeresponse");
+      const { response }: { response: department[] } = await apiGet("/Department/all");
+      //console.log(response, "GetDepartmentResponse");
 
       return response;
     } catch (error) {
@@ -41,13 +41,13 @@ export const useDepartment = (): UseDepartmentHook => {
         variant: "error",
         description: "Error on Get Department.",
       });
-      return undefined as unknown as department;
+      return undefined;
     }
   };
 
   return {
     addDepartment,
-    getDepartment
+    getDepartment,
   };
   
 };

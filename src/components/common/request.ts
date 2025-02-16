@@ -21,7 +21,6 @@ export const apiFetch = (path: string, init?: RequestInit): Promise<Response> =>
     }
     return response;
   });
-  
 
 export const apiGet = async <T>(
   path: string,
