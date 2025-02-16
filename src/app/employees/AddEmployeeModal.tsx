@@ -60,8 +60,7 @@ export default function AddEmployeeModal({ onSubmit, open, onClose }: { onSubmit
       try {
          const data : manager[] | undefined = await getEmployee();
 
-         console.log(data,'ManagerData');
-
+        //console.log(data,'ManagerData');
          setManagers(data || []);
       
       } catch (error) {
@@ -81,7 +80,7 @@ export default function AddEmployeeModal({ onSubmit, open, onClose }: { onSubmit
       try {
          const data: department[] | undefined = await getDepartment();
 
-         console.log(data,'DepartmentsData');
+        // console.log(data,'DepartmentsData');
          setDepartments(data || []);
 
       } catch (error) {
