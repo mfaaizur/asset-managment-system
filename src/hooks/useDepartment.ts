@@ -18,13 +18,18 @@ export const useDepartment = (): UseDepartmentHook => {
     try {
      const response: Response = await apiPost("/Department/add", payload);
       //console.log(response,"response")
+      
+      toast({
+        variant: "success",
+        description: "Department successfully added.",
+      });
 
       return true;
 
     } catch (error) {
         toast({
             variant: "error",
-            description: "Error on add Department! Try again.",
+            description: "Error on adding Department! Try again.",
           });
       return false;
     }
@@ -33,9 +38,10 @@ export const useDepartment = (): UseDepartmentHook => {
   const getDepartment = async (): Promise<department[] | undefined> => {
     try {
       const { response }: { response: department[] } = await apiGet("/Department/all");
+      
       //console.log(response, "GetDepartmentResponse");
-
       return response;
+
     } catch (error) {
       toast({
         variant: "error",

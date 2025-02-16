@@ -23,12 +23,17 @@ export const useEmployee = (): UseEmployeeHook => {
      const response: Response = await apiPost("/Employee/add", payload);
       //console.log(response,"response")
 
+      toast({
+        variant: "success",
+        description: "Employee successfully added.",
+      });
+
       return true;
 
     } catch (error) {
         toast({
             variant: "error",
-            description: "Error on add Employee! Try again.",
+            description: "Error on adding Employee! Try again.",
           });
       return false;
     }
