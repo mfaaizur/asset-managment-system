@@ -1,9 +1,11 @@
 import { apiPost, apiGet } from "@/components/common/request";
 import { useToast } from "@/components/ui/use-toast";
+import { error } from "console";
 
 interface UseEmployeeHook {
   addEmployee: (data: any) => Promise<boolean>;
-  getEmployee: () => Promise<employee>;
+  getEmployee: () => Promise<employee[] | undefined>;
+  getManager: () => Promise<employee[] | undefined>;
 }
 
 type employee = {
@@ -32,24 +34,44 @@ export const useEmployee = (): UseEmployeeHook => {
     }
   };
 
-  const getEmployee = async (): Promise<employee> => {
+  const getEmployee = async (): Promise<employee[] | undefined> => {
     try {
-      const { response }: { response: employee } = await apiGet("/Employee/all");
-      //console.log(response, "employeeresponse");
+      const { response }: { response: employee[] } = await apiGet("/Employee/all");
 
+      //console.log(response, "GetemployeeResponse");
       return response;
+      
     } catch (error) {
       toast({
         variant: "error",
         description: "Error on Get Employee.",
       });
-      return undefined as unknown as employee;
+      return undefined;
     }
+  };
+
+ const getManager = async () : Promise<employee[] | undefined> => {
+    try {
+      const { response }: { response: employee[] } = await apiGet("/Employee/managers");
+
+     //console.log(response, "GetManangerResponse");
+      return response;
+
+    } catch (error) {
+
+      toast({
+        variant: "error",
+        description: "Error on Get manager.",
+      });
+      return undefined;
+    }
+
   };
 
   return {
     addEmployee,
-    getEmployee
+    getEmployee,
+    getManager,
   };
   
 };

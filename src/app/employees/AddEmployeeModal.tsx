@@ -6,7 +6,10 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
- 
+import { useEffect, useState } from "react";
+import { useEmployee } from "@/hooks/useEmployee";
+import { useDepartment } from "@/hooks/useDepartment";
+
 // Define the form schema
 const FormSchema = z.object({
   name: z.string().min(1, {
@@ -26,21 +29,19 @@ interface AddEmployeePayload {
   departmentId: number;
   managerId: number;
 }
- 
-// Dummy data for departments
-const departments = [
-  { id: 1, name: "HR" },
-  { id: 2, name: "Engineering" },
-  { id: 3, name: "Finance" },
-];
- 
-// Dummy data for managers
-const managers = [
-  { id: 2, name: "John Doe" },
-  { id: 3, name: "Jane Smith" },
-  { id: 4, name: "Alice Johnson" },
-];
- 
+
+interface manager {
+  employeeId: number;
+  name: string;
+  departmentId: number;
+  managerId: number;
+};
+
+interface department {
+  departmentId: number;
+  departmentName: string;
+};
+
 export default function AddEmployeeModal({ onSubmit, open, onClose }: { onSubmit: (data: AddEmployeePayload) => void, open: boolean, onClose: () => void }) {
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
@@ -50,7 +51,47 @@ export default function AddEmployeeModal({ onSubmit, open, onClose }: { onSubmit
       managerId: 0,
     },
   });
- 
+   
+  //set manager dropdown
+  const [Managers, setManagers] = useState<any>([]);
+  const { getEmployee } = useEmployee();
+  useEffect(() => {
+    const fetchManagers = async () => {
+      try {
+         const data : manager[] | undefined = await getEmployee();
+
+         console.log(data,'ManagerData');
+
+         setManagers(data || []);
+      
+      } catch (error) {
+        setManagers([]);
+      }
+    };
+
+    fetchManagers();
+  }, []);
+
+
+  //set department dropdwon
+  const[Departments, setDepartments] = useState<any>([]);
+  const { getDepartment } = useDepartment();
+  useEffect(() => {
+    const fetchDepartments = async () => {
+      try {
+         const data: department[] | undefined = await getDepartment();
+
+         console.log(data,'DepartmentsData');
+         setDepartments(data || []);
+
+      } catch (error) {
+        setDepartments([]);
+      }
+    };
+
+    fetchDepartments();
+  }, []);
+
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent>
@@ -88,9 +129,9 @@ export default function AddEmployeeModal({ onSubmit, open, onClose }: { onSubmit
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {departments.map((dept) => (
-                        <SelectItem key={dept.id} value={dept.id.toString()}>
-                          {dept.name}
+                      {Departments.map((dept:{departmentId:number, departmentName:string }) => (
+                        <SelectItem key={dept.departmentId} value={dept.departmentId.toString()}>
+                          {dept.departmentName}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -113,8 +154,8 @@ export default function AddEmployeeModal({ onSubmit, open, onClose }: { onSubmit
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {managers.map((manager) => (
-                        <SelectItem key={manager.id} value={manager.id.toString()}>
+                      {Managers.map((manager: { employeeId: number; name: string; }) => (
+                        <SelectItem key={manager.employeeId} value={manager.employeeId.toString()}>
                           {manager.name}
                         </SelectItem>
                       ))}
