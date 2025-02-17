@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/Button";
 import { useModal } from "@/store/features/modal/hooks";
 import AddDepartmentModal from "./AddDepartmentModal";
 import { DepartmentTable } from "./table/DepartmentTable";

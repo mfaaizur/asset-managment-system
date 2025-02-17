@@ -12,7 +12,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { menus } from "./menus"
 import { useClientTheme } from './useClientTheme'
 import Link from "next/link"
-import { Button } from "../ui/button"
+import { Button } from "../ui/Button"
 import { eraseCookie } from "@/lib/cookieManger"
 import { useAuth } from "@/hooks/useAuth"
 

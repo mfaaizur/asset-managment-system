@@ -1,4 +1,4 @@
-import { Users ,FilterIcon} from "lucide-react";
+import { Users ,FilterIcon, Files} from "lucide-react";
 
 export const menus = [
   {
@@ -12,6 +12,13 @@ export const menus = [
     icon: FilterIcon,
     label: "Departments",
     path: "/departments",
+
+  },
+  {
+    id: "itemgroup",
+    icon: Files,
+    label: "Item Group",
+    path: "/itemgroup",
 
   }
 ];

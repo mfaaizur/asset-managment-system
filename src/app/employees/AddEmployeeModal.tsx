@@ -1,5 +1,5 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/Button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -19,16 +19,14 @@ const FormSchema = z.object({
   departmentId: z.number().min(1, {
     message: "Department is required!",
   }),
-  managerId: z.number().min(1, {
-    message: "Manager is required!",
-  }),
+  managerId: z.number().optional(),
 });
  
 // Define the payload interface
 interface AddEmployeePayload {
   name: string;
   departmentId: number;
-  managerId: number;
+  managerId?: number;
 }
 
 interface manager {
@@ -147,7 +145,7 @@ export default function AddEmployeeModal({ onSubmit, open, onClose }: { onSubmit
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Manager</FormLabel>
-                  <Select onValueChange={(value) => field.onChange(Number(value))} value={field.value.toString()}>
+                  <Select onValueChange={(value) => field.onChange(Number(value))} value={field?.value?.toString()}>
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Select a manager" />
