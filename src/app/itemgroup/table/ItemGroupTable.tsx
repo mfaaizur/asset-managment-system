@@ -15,7 +15,7 @@ export const ItemGroupTable = () => {
     const fetchItemGroup = async () => {
       try {
          const data = await getItemGroup();
-         //console.log(data, "ItemGroupResponse");
+         console.log(data, "ItemGroupResponse");
          setItemGroup(data || []);
       } catch (error) {
         setItemGroup([]);
@@ -41,7 +41,7 @@ export const ItemGroupTable = () => {
         columns={columns}
         data={ItemGroup}
         onBatchUpdate={handleBatchUpdate}
-        searchableColumns={['group_name']} 
+        searchableColumns={['groupName']} 
       />
     </>
   );
