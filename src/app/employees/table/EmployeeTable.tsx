@@ -23,7 +23,7 @@ export const EmployeesTable = () => {
     };
 
     fetchEmployees();
-  }, [Employees]);
+  }, []);
 
   const handleBatchUpdate = async (updatedRows: any[]) => {
     try {

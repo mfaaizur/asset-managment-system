@@ -1,36 +1,36 @@
 "use client";
 
-import { Button } from "@/components/ui/Button";
 import { useModal } from "@/store/features/modal/hooks";
-import AddDepartmentModal from "./AddItemGroupModal";
-import { DepartmentTable } from "./table/ItemGroupTable";
-import { useDepartment } from "@/hooks/useDepartment";
+import AddItemGroupModal from "./AddItemGroupModal";
+import { ItemGroupTable } from "./table/ItemGroupTable";
+import { useItemGroup } from "@/hooks/useItemGroup";
+import { Button } from "@/components/ui/Button";
 
-export default function DepartmentPage() {
+export default function ItemGroupPage() {
 
   const { activeModal, closeModal, openModal } = useModal();
-  const { addDepartment } = useDepartment();
+  const { addItemGroup } = useItemGroup();
 
-  const handleAdd = async (data: { departmentName: string ; }) => {
+  const handleAdd = async (data: { groupName: string, subGroupId?:number ; }) => {
 
     //console.log(data, "data");
-    await addDepartment(data);
+    await addItemGroup(data);
     closeModal();
   };
 
   return (
     <>
-       <Button onClick={() => openModal("addDepartment")} className="m-1 mb-2">
-       Add Department
+       <Button onClick={() => openModal("addItemGroup")} className="m-1 mb-2">
+       Add Item Group
       </Button>
 
-      <AddDepartmentModal
-        open={activeModal === "addDepartment"}
+      <AddItemGroupModal
+        open={activeModal === "addItemGroup"}
         onClose={closeModal}
         onSubmit={handleAdd}
       />
     
-      <DepartmentTable  />
+      <ItemGroupTable  />
     </>
   );
 }

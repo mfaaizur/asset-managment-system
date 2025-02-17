@@ -23,7 +23,7 @@ export const DepartmentTable = () => {
     };
 
     fetchDepartment();
-  }, [Department]);
+  }, []);
 
   const handleBatchUpdate = async (updatedRows: any[]) => {
     try {

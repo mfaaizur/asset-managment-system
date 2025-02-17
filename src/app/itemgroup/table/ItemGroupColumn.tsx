@@ -1,12 +1,12 @@
 import { ColumnDef } from "@tanstack/react-table";
 
-export const createDepartmentColumns = (): ColumnDef<any>[] => [
+export const createItemGroupColumns = (): ColumnDef<any>[] => [
   {
-    accessorKey: "departmentId",
+    accessorKey: "itemGroupId",
     header: "ID",
   },
   {
-    accessorKey: "departmentName",
-    header: "Department Name",
+    accessorKey: "groupName",
+    header: "Group Name",
   },
 ];

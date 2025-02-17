@@ -1,29 +1,29 @@
 import { DataTable } from "@/components/ui/datatable";
-import { createDepartmentColumns } from "./ItemGroupColumn";
+import { createItemGroupColumns } from "./ItemGroupColumn";
 import { useEffect, useState } from "react";
-import { useDepartment } from "@/hooks/useDepartment";
+import { useItemGroup } from "@/hooks/useItemGroup";
 
-export const DepartmentTable = () => {
+export const ItemGroupTable = () => {
 
-  const columns = createDepartmentColumns();
+  const columns = createItemGroupColumns();
 
-  const [Department, setDepartment] = useState<any>([]);
+  const [ItemGroup, setItemGroup] = useState<any>([]);
 
-  const { getDepartment } = useDepartment();
+  const { getItemGroup } = useItemGroup();
 
   useEffect(() => {
-    const fetchDepartment = async () => {
+    const fetchItemGroup = async () => {
       try {
-         const data = await getDepartment();
-         //console.log(data, "employeeresponse");
-         setDepartment(data || []);
+         const data = await getItemGroup();
+        console.log(data, "ItemGroupResponse");
+         setItemGroup(data || []);
       } catch (error) {
-        setDepartment([]);
+        setItemGroup([]);
       }
     };
 
-    fetchDepartment();
-  }, [Department]);
+    fetchItemGroup();
+  }, []);
 
   const handleBatchUpdate = async (updatedRows: any[]) => {
     try {
@@ -39,9 +39,9 @@ export const DepartmentTable = () => {
     <>
       <DataTable
         columns={columns}
-        data={Department}
+        data={ItemGroup}
         onBatchUpdate={handleBatchUpdate}
-        searchableColumns={['departmentName']} 
+        searchableColumns={['group_name']} 
       />
     </>
   );
