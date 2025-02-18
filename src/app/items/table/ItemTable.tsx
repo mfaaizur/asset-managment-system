@@ -1,0 +1,48 @@
+import { DataTable } from "@/components/ui/datatable";
+import { createItemGroupColumns } from "./ItemColumn";
+import { useEffect, useState } from "react";
+import { useItemGroup } from "@/hooks/useItemGroup";
+
+export const ItemGroupTable = () => {
+
+  const columns = createItemGroupColumns();
+
+  const [ItemGroup, setItemGroup] = useState<any>([]);
+
+  const { getItemGroup } = useItemGroup();
+
+  useEffect(() => {
+    const fetchItemGroup = async () => {
+      try {
+         const data = await getItemGroup();
+         console.log(data, "ItemGroupResponse");
+         setItemGroup(data || []);
+      } catch (error) {
+        setItemGroup([]);
+      }
+    };
+
+    fetchItemGroup();
+  }, []);
+
+  const handleBatchUpdate = async (updatedRows: any[]) => {
+    try {
+      // await UpdateEmployees(updatedRows as any);
+      // const data = await getEmployees();
+      // setEmployees(data || []);
+    } catch (error) {
+      console.error("Failed to update", error);
+    }
+  };
+
+  return (
+    <>
+      <DataTable
+        columns={columns}
+        data={ItemGroup}
+        onBatchUpdate={handleBatchUpdate}
+        searchableColumns={['groupName']} 
+      />
+    </>
+  );
+};
