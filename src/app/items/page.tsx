@@ -1,36 +1,36 @@
 "use client";
 
 import { useModal } from "@/store/features/modal/hooks";
-import AddItemGroupModal from "./AddItemModel";
-import { ItemGroupTable } from "./table/ItemTable";
-import { useItemGroup } from "@/hooks/useItemGroup";
+import AddItemModal from "./AddItemModel";
+import { ItemTable } from "./table/ItemTable";
+import { useItem } from "@/hooks/useItem";
 import { Button } from "@/components/ui/Button";
 
 export default function ItemGroupPage() {
 
   const { activeModal, closeModal, openModal } = useModal();
-  const { addItemGroup } = useItemGroup();
+  const { addItem } = useItem();
 
-  const handleAdd = async (data: { groupName: string, subGroupId?:number ; }) => {
+  const handleAdd = async (data: { itemName: string, itemGroupId:number ; }) => {
 
     //console.log(data, "data");
-    await addItemGroup(data);
+    await addItem(data);
     closeModal();
   };
 
   return (
     <>
-       <Button onClick={() => openModal("addItemGroup")} className="m-1 mb-2">
-       Add Item Group
+       <Button onClick={() => openModal("addItem")} className="m-1 mb-2">
+       Add Item
       </Button>
 
-      <AddItemGroupModal
-        open={activeModal === "addItemGroup"}
+      <AddItemModal
+        open={activeModal === "addItem"}
         onClose={closeModal}
         onSubmit={handleAdd}
       />
     
-      <ItemGroupTable  />
+      <ItemTable  />
     </>
   );
 }

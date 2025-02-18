@@ -12,19 +12,22 @@ import { useItemGroup } from "@/hooks/useItemGroup";
 
 // Define the form schema
 const FormSchema = z.object({
-  groupName: z.string().min(1, {
+  itemName: z.string().min(1, {
     message: "Name is required!",
   }),
-  subGroupId: z.number().optional(),
+
+  itemGroupId: z.number().min(1, {
+    message: "Item Group is required!",
+  }),
 });
  
 // Define the payload interface
-interface AddItemGroupPayload {
-  groupName: string;
-  subGroupId?: number;
+interface AddItemPayload {
+  itemName: string;
+  itemGroupId: number;
 }
 
-interface ItemGroup {
+interface ItemGroups {
   itemGroupId: number; 
   groupName: string;
   subGroupId: number;
@@ -33,28 +36,38 @@ interface ItemGroup {
   items: []
 }
 
-export default function AddItemGroupModal({ onSubmit, open, onClose }: { onSubmit: (data: AddItemGroupPayload) => void, open: boolean, onClose: () => void }) {
+// interface Item {
+//   itemId: number;
+//   itemName: string;
+//   itemGroupId: number;
+//   itemCode: string;
+//   qrCode: string;
+//   itemGroup: null;
+//   employeeAssets: []
+// }
+
+export default function AddItemModal({ onSubmit, open, onClose }: { onSubmit: (data: AddItemPayload) => void, open: boolean, onClose: () => void }) {
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      groupName: "",
-      subGroupId: 0,
+      itemName: "",
+      itemGroupId: 0,
     },
   });
    
   //set manager dropdown
-  const [SubGroups, setSubGroups] = useState<any>([]);
+  const [ItemGroups, setItemGroups] = useState<any>([]);
   const { getItemGroup } = useItemGroup();
   useEffect(() => {
     const fetchGroup = async () => {
       try {
-         const data : ItemGroup[] | undefined = await getItemGroup();
+         const data : ItemGroups[] | undefined = await getItemGroup();
 
         //console.log(data,'SubgroupData');
-        setSubGroups(data || []);
+        setItemGroups(data || []);
       
       } catch (error) {
-        setSubGroups([]);
+        setItemGroups([]);
       }
     };
 
@@ -66,15 +79,15 @@ export default function AddItemGroupModal({ onSubmit, open, onClose }: { onSubmi
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add New Item Group</DialogTitle>
-          <DialogDescription hidden>Add New Item Group</DialogDescription>
+          <DialogTitle>Add New Item</DialogTitle>
+          <DialogDescription hidden>Add New Item</DialogDescription>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
             {/* Name Field */}
             <FormField
               control={form.control}
-              name="groupName"
+              name="itemName"
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Name</FormLabel>
@@ -88,20 +101,20 @@ export default function AddItemGroupModal({ onSubmit, open, onClose }: { onSubmi
  
             <FormField
               control={form.control}
-              name="subGroupId"
+              name="itemGroupId"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Sub Group</FormLabel>
+                  <FormLabel>Item Group</FormLabel>
                   <Select onValueChange={(value) => field.onChange(Number(value))} value={field?.value?.toString()}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select a Sub Group" />
+                        <SelectValue placeholder="Select a Group" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {SubGroups.map((SubGroup: { itemGroupId: number; groupName: string; }) => (
-                        <SelectItem key={SubGroup.itemGroupId} value={SubGroup.itemGroupId.toString()}>
-                          {SubGroup.groupName}
+                      {ItemGroups.map((ItemGroup: { itemGroupId: number; groupName: string; }) => (
+                        <SelectItem key={ItemGroup.itemGroupId} value={ItemGroup.itemGroupId.toString()}>
+                          {ItemGroup.groupName}
                         </SelectItem>
                       ))}
                     </SelectContent>

@@ -1,31 +1,32 @@
 import { apiPost, apiGet } from "@/components/common/request";
 import { useToast } from "@/components/ui/use-toast";
 
-interface UseItemGroupHook {
-  addItemGroup: (data: any) => Promise<boolean>;
-  getItemGroup: () => Promise<ItemGroup[] | undefined>;
+interface UseItemHook {
+  addItem: (data: any) => Promise<boolean>;
+  getItem: () => Promise<Item[] | undefined>;
 }
 
-  type ItemGroup = {
-        "itemGroupId": number;
-        "groupName": string;
-        "subGroupId": number;
-        "subGroup": [];
-        "inverseSubGroup": [];
-        "items": []
-  }
+  type Item = {
+    "itemId": number;
+    "itemName": string;
+    "itemGroupId": number;
+    "itemCode": string;
+    "qrCode": string;
+    "itemGroup": null;
+    "employeeAssets": []
+}
 
-export const useItemGroup = (): UseItemGroupHook => {
+export const useItem = (): UseItemHook => {
   const { toast } = useToast();
 
-  const addItemGroup = async (payload: any): Promise<boolean> => {
+  const addItem = async (payload: any): Promise<boolean> => {
     try {
-     const response: Response = await apiPost("/ItemGroup/add", payload);
+     const response: Response = await apiPost("/Item/add", payload);
       //console.log(response,"response")
       
       toast({
         variant: "success",
-        description: "Item Group successfully added.",
+        description: "Item successfully added.",
       });
 
       return true;
@@ -33,17 +34,17 @@ export const useItemGroup = (): UseItemGroupHook => {
     } catch (error) {
         toast({
             variant: "error",
-            description: "Error on adding Item Group! Try again.",
+            description: "Error on adding Item! Try again.",
           });
       return false;
     }
   };
 
-  const getItemGroup = async (): Promise<ItemGroup[] | undefined> => {
+  const getItem = async (): Promise<Item[] | undefined> => {
     try {
-      const { response }: { response: ItemGroup[] } = await apiGet("/ItemGroup/all");
+      const { response }: { response: Item[] } = await apiGet("/Item/all");
       
-      //console.log(response, "GetItemGroupResponse");
+      //console.log(response, "GetItemResponse");
       return response;
 
     } catch (error) {
@@ -56,8 +57,8 @@ export const useItemGroup = (): UseItemGroupHook => {
   };
 
   return {
-    addItemGroup,
-    getItemGroup,
+    addItem,
+    getItem,
   };
   
 };
