@@ -10,7 +10,7 @@ export const createItemColumns = (): ColumnDef<any>[] => [
     header: "Item Name",
   },
   {
-    accessorKey: "itemGroup",
+    accessorKey: "itemGroupName",
     header: "Item Group",
   },
   

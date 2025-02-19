@@ -41,7 +41,7 @@ export const ItemTable = () => {
         columns={columns}
         data={Items}
         onBatchUpdate={handleBatchUpdate}
-        searchableColumns={['itemName']} 
+        searchableColumns={['itemName','itemGroupName']} 
       />
     </>
   );
