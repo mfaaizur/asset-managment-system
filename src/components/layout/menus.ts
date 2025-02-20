@@ -1,4 +1,4 @@
-import { Users, FilterIcon, Files, File} from "lucide-react";
+import { Users, Building, Files, File, HandCoinsIcon } from "lucide-react";
 
 export const menus = [
   {
@@ -9,7 +9,7 @@ export const menus = [
   },
   {
     id: "departments",
-    icon: FilterIcon,
+    icon: Building,
     label: "Departments",
     path: "/departments",
 
@@ -27,8 +27,16 @@ export const menus = [
     label: "Items",
     path: "/items",
 
+  },
+  {
+    id: "Assets",
+    icon: HandCoinsIcon,
+    label: "Assets",
+    path: "/assets",
+
   }
 ];
+
 
 export const getMenuById = (id: string) => {
   return menus.find((menu) => menu.id === id);

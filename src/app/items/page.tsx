@@ -6,7 +6,7 @@ import { ItemTable } from "./table/ItemTable";
 import { useItem } from "@/hooks/useItem";
 import { Button } from "@/components/ui/Button";
 
-export default function ItemGroupPage() {
+export default function ItemPage() {
 
   const { activeModal, closeModal, openModal } = useModal();
   const { addItem } = useItem();
