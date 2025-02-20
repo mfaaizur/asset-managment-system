@@ -12,8 +12,7 @@ interface UseItemHook {
     "itemGroupId": number;
     "itemCode": string;
     "qrCode": string;
-    "itemGroup": null;
-    "employeeAssets": []
+    "itemGroupName": string;
 }
 
 export const useItem = (): UseItemHook => {

@@ -9,10 +9,7 @@ interface UseItemGroupHook {
   type ItemGroup = {
         "itemGroupId": number;
         "groupName": string;
-        "subGroupId": number;
-        "subGroup": [];
-        "inverseSubGroup": [];
-        "items": []
+        "subGroups": [];
   }
 
 export const useItemGroup = (): UseItemGroupHook => {

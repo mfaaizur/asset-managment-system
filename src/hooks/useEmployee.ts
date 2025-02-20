@@ -13,6 +13,7 @@ type employee = {
     name: string;
     departmentId: number;
     managerId: number;
+    managerName: string;
   };
 
 export const useEmployee = (): UseEmployeeHook => {

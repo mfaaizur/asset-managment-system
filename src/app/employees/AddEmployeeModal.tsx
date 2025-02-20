@@ -34,11 +34,13 @@ interface manager {
   name: string;
   departmentId: number;
   managerId: number;
+  managerName: string;
 };
 
 interface department {
   departmentId: number;
   departmentName: string;
+  employees: [];
 };
 
 export default function AddEmployeeModal({ onSubmit, open, onClose }: { onSubmit: (data: AddEmployeePayload) => void, open: boolean, onClose: () => void }) {
@@ -79,7 +81,7 @@ export default function AddEmployeeModal({ onSubmit, open, onClose }: { onSubmit
       try {
          const data: department[] | undefined = await getDepartment();
 
-        // console.log(data,'DepartmentsData');
+        //console.log(data,'DepartmentsData');
          setDepartments(data || []);
 
       } catch (error) {

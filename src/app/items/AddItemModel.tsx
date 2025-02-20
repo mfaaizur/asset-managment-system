@@ -30,21 +30,8 @@ interface AddItemPayload {
 interface ItemGroups {
   itemGroupId: number; 
   groupName: string;
-  subGroupId: number;
-  subGroup: [];
-  inverseSubGroup: [];
-  items: []
+  subGroups: [];
 }
-
-// interface Item {
-//   itemId: number;
-//   itemName: string;
-//   itemGroupId: number;
-//   itemCode: string;
-//   qrCode: string;
-//   itemGroup: null;
-//   employeeAssets: []
-// }
 
 export default function AddItemModal({ onSubmit, open, onClose }: { onSubmit: (data: AddItemPayload) => void, open: boolean, onClose: () => void }) {
   const form = useForm<z.infer<typeof FormSchema>>({

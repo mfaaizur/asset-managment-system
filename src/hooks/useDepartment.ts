@@ -9,7 +9,9 @@ interface UseDepartmentHook {
 type department = {
     departmentId: number;
     departmentName: string;
+    employees: [];
   };
+
 
 export const useDepartment = (): UseDepartmentHook => {
   const { toast } = useToast();

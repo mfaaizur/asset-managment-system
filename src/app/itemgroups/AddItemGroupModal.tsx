@@ -27,10 +27,7 @@ interface AddItemGroupPayload {
 interface ItemGroup {
   itemGroupId: number; 
   groupName: string;
-  subGroupId: number;
-  subGroup: [];
-  inverseSubGroup: [];
-  items: []
+  subGroups: [];
 }
 
 export default function AddItemGroupModal({ onSubmit, open, onClose }: { onSubmit: (data: AddItemGroupPayload) => void, open: boolean, onClose: () => void }) {
