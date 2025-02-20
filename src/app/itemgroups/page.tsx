@@ -36,7 +36,7 @@ export default function ItemGroupPage() {
       <ItemGroupTable  />
 
       {/* Test table */}
-      <LinksTable  />
+      {/* <LinksTable  /> */}
       
     </>
   );
