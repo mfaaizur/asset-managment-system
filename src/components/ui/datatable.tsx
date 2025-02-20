@@ -302,7 +302,7 @@ export function DataTable<TData, TValue>({
                                       className="text-sm"
                                     >
                                       <span className="text-gray-500 dark:text-gray-400">
-                                        ID: {subGroup.itemGroupId},{" "}
+                                        ID: test{subGroup.itemGroupId},{" "}
                                       </span>
                                       <span className="text-gray-900 dark:text-gray-100">
                                         Name: {subGroup.groupName}
