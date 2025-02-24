@@ -6,9 +6,6 @@ import { ItemGroupTable } from "./table/ItemGroupTable";
 import { useItemGroup } from "@/hooks/useItemGroup";
 import { Button } from "@/components/ui/Button";
 
-import LinksTable from "./table/CollapsableTable"
-
-
 export default function ItemGroupPage() {
 
   const { activeModal, closeModal, openModal } = useModal();
@@ -36,7 +33,7 @@ export default function ItemGroupPage() {
       <ItemGroupTable  />
 
       {/* Test table */}
-      {/* <LinksTable  /> */}
+      {/* <TestTable  /> */}
       
     </>
   );
