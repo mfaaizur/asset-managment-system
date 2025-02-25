@@ -74,16 +74,15 @@ export default function AssignAssetModal({ onSubmit, open, onClose }: { onSubmit
     fetchEmployees();
   }, []);
 
-
-  //set department dropdwon
+  //set item dropdwon
   const[Items, setItems] = useState<any>([]);
-  const { getItem } = useItem();
+  const { getUnassignedItems } = useItem();
   useEffect(() => {
     const fetchItems = async () => {
       try {
-         const data: Item[] | undefined = await getItem();
+         const data: Item[] | undefined = await getUnassignedItems();
 
-        //console.log(data,'ItemData');
+        //console.log(data,'UnassignItemData');
         setItems(data || []);
 
       } catch (error) {

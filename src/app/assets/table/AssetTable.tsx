@@ -5,24 +5,36 @@ import { useAsset } from "@/hooks/useAsset";
 
 export const AssetTable = () => {
 
-  const columns = createAssetColumns();
-
   const [EmployeeAsset, setEmployeeAsset] = useState<any>([]);
-
   const { getEmployeeAsset } = useAsset();
+  
+  const refreshTable = async () => {
+    try {
+        const data = await getEmployeeAsset();
+        //console.log(data, "EmployeeAssetresponse");
+        setEmployeeAsset(data || []);
+        } catch (error) {
+        setEmployeeAsset([]);
+        }
+
+    console.log("refreedsh")
+  }
+
+  const columns = createAssetColumns(refreshTable);
 
   useEffect(() => {
-    const fetchEmployeeAsset = async () => {
-      try {
-         const data = await getEmployeeAsset();
-         //console.log(data, "EmployeeAssetresponse");
-         setEmployeeAsset(data || []);
-      } catch (error) {
-        setEmployeeAsset([]);
-      }
-    };
+    
+    // const fetchEmployeeAsset = async () => {
+    //   try {
+    //      const data = await getEmployeeAsset();
+    //      //console.log(data, "EmployeeAssetresponse");
+    //      setEmployeeAsset(data || []);
+    //   } catch (error) {
+    //     setEmployeeAsset([]);
+    //   }
+    // };
 
-    fetchEmployeeAsset();
+    refreshTable();
   }, []);
 
   const handleBatchUpdate = async (updatedRows: any[]) => {

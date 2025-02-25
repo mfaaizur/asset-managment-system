@@ -293,7 +293,7 @@ export function DataTable<TData, TValue>({
                             <TableCell colSpan={columns.length}>
                               <div className="pl-8">
                                 <div className="font-medium text-sm mb-2">
-                                  SubCategories
+                                  Sub Categories
                                 </div>
                                 {(row.original as any).subGroups.map(
                                   (subGroup: any) => (
@@ -301,9 +301,9 @@ export function DataTable<TData, TValue>({
                                       key={subGroup.itemGroupId}
                                       className="text-sm"
                                     >
-                                      <span className="text-gray-500 dark:text-gray-400">
+                                      {/* <span className="text-gray-500 dark:text-gray-400">
                                         ID: test{subGroup.itemGroupId},{" "}
-                                      </span>
+                                      </span> */}
                                       <span className="text-gray-900 dark:text-gray-100">
                                         Name: {subGroup.groupName}
                                       </span>

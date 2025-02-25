@@ -4,6 +4,7 @@ import { useToast } from "@/components/ui/use-toast";
 interface UseItemHook {
   addItem: (data: any) => Promise<boolean>;
   getItem: () => Promise<Item[] | undefined>;
+  getUnassignedItems: () => Promise<Item[] | undefined>;
 }
 
   type Item = {
@@ -49,7 +50,23 @@ export const useItem = (): UseItemHook => {
     } catch (error) {
       toast({
         variant: "error",
-        description: "Error on Get Item Group.",
+        description: "Error on Get Items.",
+      });
+      return undefined;
+    }
+  };
+
+  const getUnassignedItems = async (): Promise<Item[] | undefined> => {
+    try {
+      const { response }: { response: Item[] } = await apiGet("/Item/unassignedItems");
+      
+      //console.log(response, "GetgetUnassignedItemsResponse");
+      return response;
+
+    } catch (error) {
+      toast({
+        variant: "error",
+        description: "Error on Get Items.",
       });
       return undefined;
     }
@@ -58,6 +75,7 @@ export const useItem = (): UseItemHook => {
   return {
     addItem,
     getItem,
+    getUnassignedItems,
   };
   
 };

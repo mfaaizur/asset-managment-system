@@ -1,6 +1,7 @@
 import { ColumnDef } from "@tanstack/react-table";
+import { Button } from "@/components/ui/Button";
 
-export const createAssetColumns = (): ColumnDef<any>[] => [
+export const createAssetColumns = (refreshTable: () => void): ColumnDef<any>[] => [
   {
     accessorKey: "employeeName",
     header: "Employee Name",
@@ -19,13 +20,23 @@ export const createAssetColumns = (): ColumnDef<any>[] => [
         month: "long",
         year: "numeric"
     })
-      return <div className="text-right font-medium">{formattedDate}</div>;
-    },
+      return <span>{formattedDate}</span>
+     //return <div className="text-right font-medium">{formattedDate}</div>;
+    }
+  },
+  {
+    id: 'actions',
+    header: 'Actions',
+    cell: ({ row }) => (
+    //   <Button onClick={() => alert(`Payment ID: ${row.original.employeeId}`)}>Deallocate</Button>
+    <Button onClick={() => handleDeallocate(row.original, refreshTable)}>Deallocate</Button>
+    ),
   },
 
-//   {
-//     accessorKey: "assignedDate",
-//     header: "Assigned Date",
-//   },
-
 ];
+
+function handleDeallocate(row:any, refreshTable:any) {
+    console.log(`Action triggered for item with EmployeeID: ${row.employeeId}`);
+    refreshTable();
+    // Add your action logic here
+  }
