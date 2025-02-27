@@ -61,3 +61,24 @@ export const apiPost = async <T>(
 
   return response.json() as T;
 };
+
+export const apiPut = async <T>(
+  path: string,
+  init?:   RequestInit
+): Promise<T> => {
+  const response = await apiFetch(path, {
+      ...init,  
+      method: "PUT"
+    });
+
+  // if (!response.ok) {
+  //   //console.log(['401'].includes(String(response.status)),"hamza")
+  //   if(['401'].includes(String(response.status))){
+  //     eraseCookie("accessToken")
+  //     window.location.href = "/login"
+  //   }
+  //   throw new Error(response.statusText);
+  // }
+
+  return response.json() as T;
+};

@@ -1,10 +1,11 @@
-import { apiPost, apiGet } from "@/components/common/request";
+import { apiPost, apiGet, apiPut } from "@/components/common/request";
 import { useToast } from "@/components/ui/use-toast";
 import { error } from "console";
 
 interface UseAssetHook {
   getEmployeeAsset: () => Promise<EmployeeAsset[] | undefined>;
   assignAsset: (data: any) => Promise<boolean>;
+  returnAsset: (data: any) => Promise<boolean>;
 }
 
   type EmployeeAsset = {
@@ -57,9 +58,32 @@ export const useAsset = (): UseAssetHook => {
     }
   };
 
+  const returnAsset = async (employeeAssetId : string): Promise<boolean> => {
+    try {
+        const response: Response = await apiPut(`/EmployeeAsset/return/${employeeAssetId}`);
+      //console.log(response,"PUTresponse")
+
+      toast({
+        variant: "success",
+        description: "Successfully asset reterned.",
+      });
+
+      return true;
+
+    } catch (error) {
+        toast({
+            variant: "error",
+            description: "Error on asset retern! Try again.",
+          });
+      return false;
+    }
+  };
+
+
   return {
     getEmployeeAsset,
     assignAsset,
+    returnAsset,
   };
   
 };

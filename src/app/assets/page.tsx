@@ -13,7 +13,7 @@ export default function AssetPage() {
 
   const handleAdd = async (data: { employeeId: number, itemId: number ; }) => {
 
-    console.log(data, "Assigndata");
+    //console.log(data, "Assigndata");
     await assignAsset(data);
     
     closeModal();
