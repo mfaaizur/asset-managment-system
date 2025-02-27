@@ -34,7 +34,7 @@ export const createAssetColumns = (
     header: "Actions",
     cell: ({ row }) => (
       <AssetTableActions row={row.original} refreshTable={refreshTable} />
-      //<Button onClick={() => alert(`Payment ID: ${row.original.employeeId}`)}>Deallocate</Button>
+      //<Button onClick={() => alert(`Payment ID: ${row.original.assetId}`)}>Deallocate</Button>
     ),
   },
 ];

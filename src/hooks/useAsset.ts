@@ -4,12 +4,13 @@ import { error } from "console";
 
 interface UseAssetHook {
   getEmployeeAsset: () => Promise<EmployeeAsset[] | undefined>;
+  getActiveAsset: () => Promise<ActiveAsset[] | undefined>;
   assignAsset: (data: any) => Promise<boolean>;
   returnAsset: (data: any) => Promise<boolean>;
 }
 
   type EmployeeAsset = {
-    employeeAssetId: number,
+    assetId: number,
     employeeId: number,
     employeeName: string,
     itemId: number,
@@ -17,6 +18,14 @@ interface UseAssetHook {
     assignedDate: string,
     returnDate: string
   }
+
+  type ActiveAsset = {
+    assetId: number,
+    employeeName: string,
+    itemName: string,
+    assignedDate: string
+  }
+  
 
 export const useAsset = (): UseAssetHook => {
   const { toast } = useToast();
@@ -32,6 +41,22 @@ export const useAsset = (): UseAssetHook => {
       toast({
         variant: "error",
         description: "Error on Get Employee Asset.",
+      });
+      return undefined;
+    }
+  };
+
+  const getActiveAsset = async (): Promise<ActiveAsset[] | undefined> => {
+    try {
+      const { response }: { response: ActiveAsset[] } = await apiGet("/EmployeeAsset/active-assets");
+
+      //console.log(response, "GetActiveAsset");
+      return response;
+      
+    } catch (error) {
+      toast({
+        variant: "error",
+        description: "Error on Get Active Asset.",
       });
       return undefined;
     }
@@ -58,9 +83,9 @@ export const useAsset = (): UseAssetHook => {
     }
   };
 
-  const returnAsset = async (employeeAssetId : string): Promise<boolean> => {
+  const returnAsset = async (assetId: string): Promise<boolean> => {
     try {
-        const response: Response = await apiPut(`/EmployeeAsset/return/${employeeAssetId}`);
+        const response: Response = await apiPut(`/EmployeeAsset/return/${assetId}`);
       //console.log(response,"PUTresponse")
 
       toast({
@@ -82,6 +107,7 @@ export const useAsset = (): UseAssetHook => {
 
   return {
     getEmployeeAsset,
+    getActiveAsset,
     assignAsset,
     returnAsset,
   };

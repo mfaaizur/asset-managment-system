@@ -51,6 +51,7 @@ interface DataTableProps<TData, TValue> {
   editConfig?: any;
   onBatchUpdate?: (updatedRows: TData[]) => Promise<void>;
   searchableColumns?: string[];
+  noDataMessage?:string
 }
 
 export function DataTable<TData, TValue>({
@@ -61,6 +62,7 @@ export function DataTable<TData, TValue>({
   editConfig = {},
   onBatchUpdate,
   searchableColumns = [],
+  noDataMessage="No data available."
 }: DataTableProps<TData, TValue>) {
   const [pageSize, setPageSize] = useState(initialPageSize);
   const [isUpdating, setIsUpdating] = useState(false);
@@ -322,7 +324,7 @@ export function DataTable<TData, TValue>({
                       colSpan={columns.length}
                       className="h-24 text-center"
                     >
-                      No data available.
+                      {noDataMessage}
                     </TableCell>
                   </TableRow>
                 )}

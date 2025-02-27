@@ -5,19 +5,23 @@ import { useAsset } from "@/hooks/useAsset";
 
 export const AssetTable = () => {
 
-  const [EmployeeAsset, setEmployeeAsset] = useState<any>([]);
-  const { getEmployeeAsset } = useAsset();
+  const [ActiveAsset, setActiveAsset] = useState<any>([]);
+  const [NoDataMessage, setNoDataMessage] = useState<string>("");
+
+  const { getActiveAsset } = useAsset();
   
   const refreshTable = async () => {
     try {
-        const data = await getEmployeeAsset();
-        //console.log(data, "EmployeeAssetresponse");
-        setEmployeeAsset(data || []);
-        } catch (error) {
-        setEmployeeAsset([]);
+        const data = await getActiveAsset();
+        if (!data?.length) {
+            setNoDataMessage("No active assets found.");
         }
-
-    console.log("refreedsh")
+        //console.log(data, "ActiveAssetresponse");
+        
+        setActiveAsset(data || []);
+        } catch (error) {
+            setActiveAsset([]);
+        }
   }
 
   const columns = createAssetColumns(refreshTable);
@@ -51,9 +55,10 @@ export const AssetTable = () => {
     <>
       <DataTable
         columns={columns}
-        data={EmployeeAsset}
+        data={ActiveAsset}
         onBatchUpdate={handleBatchUpdate}
         searchableColumns={['employeeName','itemName']} 
+        noDataMessage={NoDataMessage}
       />
     </>
   );

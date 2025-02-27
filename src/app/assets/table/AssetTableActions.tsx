@@ -7,8 +7,8 @@ const AssetTableActions = ({ row, refreshTable }: any) => {
 
   const handleDeallocate = async () => {
 
-    //console.log(`Action triggered for item with EmployeeAssetID: ${row.employeeAssetId}` );
-    await returnAsset(parseInt(`${row.employeeAssetId}`));
+    //console.log(`Action triggered for item with AssetID: ${row.assetId}` );
+    await returnAsset(parseInt(`${row.assetId}`));
 
     refreshTable();
   };
