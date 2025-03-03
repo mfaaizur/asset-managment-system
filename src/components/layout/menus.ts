@@ -1,4 +1,4 @@
-import { Users, Building, Files, File, HandCoinsIcon } from "lucide-react";
+import { Users, Building, Files, File, HandCoinsIcon, ShoppingBagIcon } from "lucide-react";
 
 export const menus = [
   {
@@ -29,12 +29,20 @@ export const menus = [
 
   },
   {
-    id: "Assets",
+    id: "activeAssets",
     icon: HandCoinsIcon,
-    label: "Assets",
-    path: "/assets",
+    label: "Active Assets",
+    path: "/assets/activeassets",
+
+  },
+  {
+    id: "allAssets",
+    icon: ShoppingBagIcon,
+    label: "All Assets",
+    path: "/assets/allassets",
 
   }
+  
 ];
 
 
