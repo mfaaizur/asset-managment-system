@@ -5,18 +5,37 @@ import { useModal } from "@/store/features/modal/hooks";
 import AddDepartmentModal from "./AddDepartmentModal";
 import { DepartmentTable } from "./table/DepartmentTable";
 import { useDepartment } from "@/hooks/useDepartment";
+import { useEffect, useState } from "react";
 
 export default function DepartmentPage() {
 
   const { activeModal, closeModal, openModal } = useModal();
-  const { addDepartment } = useDepartment();
+  const { addDepartment, getDepartment } = useDepartment();
 
   const handleAdd = async (data: { departmentName: string ; }) => {
 
     //console.log(data, "data");
     await addDepartment(data);
+    fetchDepartment();
+
     closeModal();
   };
+
+  const [Departments, setDepartment] = useState<any>([]); 
+  const fetchDepartment = async () => {
+    try {
+        const data = await getDepartment();
+        //console.log(data, "employeeresponse");
+        setDepartment(data || []);
+    } catch (error) {
+      setDepartment([]);
+    }
+  };
+  
+  useEffect(() => {
+    fetchDepartment();
+  }, []);
+  
 
   return (
     <>
@@ -30,7 +49,7 @@ export default function DepartmentPage() {
         onSubmit={handleAdd}
       />
     
-      <DepartmentTable  />
+      <DepartmentTable departments={Departments} />
     </>
   );
 }

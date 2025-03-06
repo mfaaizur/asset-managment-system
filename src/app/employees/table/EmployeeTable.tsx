@@ -3,27 +3,26 @@ import { createEmployeeColumns } from "./EmployeeCloumns";
 import { useEffect, useState } from "react";
 import { useEmployee } from "@/hooks/useEmployee";
 
-export const EmployeesTable = () => {
+export const EmployeesTable = ({employees}:{employees:any}) => {
 
   const columns = createEmployeeColumns();
 
-  const [Employees, setEmployees] = useState<any>([]);
+  // const [Employees, setEmployees] = useState<any>([]);
+  // const { getEmployee } = useEmployee();
 
-  const { getEmployee } = useEmployee();
+  // const fetchEmployees = async () => {
+  //   try {
+  //      const data = await getEmployee();
+  //      //console.log(data, "employeeresponse");
+  //      setEmployees(data || []);
+  //   } catch (error) {
+  //     setEmployees([]);
+  //   }
+  // };
 
-  useEffect(() => {
-    const fetchEmployees = async () => {
-      try {
-         const data = await getEmployee();
-         //console.log(data, "employeeresponse");
-         setEmployees(data || []);
-      } catch (error) {
-        setEmployees([]);
-      }
-    };
-
-    fetchEmployees();
-  }, []);
+  // useEffect(() => {
+  //      fetchEmployees();
+  // }, []);
 
   const handleBatchUpdate = async (updatedRows: any[]) => {
     try {
@@ -39,7 +38,7 @@ export const EmployeesTable = () => {
     <>
       <DataTable
         columns={columns}
-        data={Employees}
+        data={employees}
         onBatchUpdate={handleBatchUpdate}
         searchableColumns={['name']} 
       />

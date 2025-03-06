@@ -3,27 +3,26 @@ import { createItemGroupColumns } from "./ItemGroupColumn";
 import { useEffect, useState } from "react";
 import { useItemGroup } from "@/hooks/useItemGroup";
 
-export const ItemGroupTable = () => {
+export const ItemGroupTable = ({itemGroup}: {itemGroup: any}) => {
 
   const columns = createItemGroupColumns();
 
-  const [ItemGroup, setItemGroup] = useState<any>([]);
+  // const [ItemGroup, setItemGroup] = useState<any>([]);
+  // const { getItemGroup } = useItemGroup();
 
-  const { getItemGroup } = useItemGroup();
+  // const fetchItemGroup = async () => {
+  //   try {
+  //      const data = await getItemGroup();
+  //      console.log(data, "ItemGroupResponse");
+  //      setItemGroup(data || []);
+  //   } catch (error) {
+  //     setItemGroup([]);
+  //   }
+  // };
 
-  useEffect(() => {
-    const fetchItemGroup = async () => {
-      try {
-         const data = await getItemGroup();
-         console.log(data, "ItemGroupResponse");
-         setItemGroup(data || []);
-      } catch (error) {
-        setItemGroup([]);
-      }
-    };
-
-    fetchItemGroup();
-  }, []);
+  // useEffect(() => {
+  //   fetchItemGroup();
+  // }, []);
 
   const handleBatchUpdate = async (updatedRows: any[]) => {
     try {
@@ -39,7 +38,7 @@ export const ItemGroupTable = () => {
     <>
       <DataTable
         columns={columns}
-        data={ItemGroup}
+        data={itemGroup}
         onBatchUpdate={handleBatchUpdate}
         searchableColumns={['groupName']} 
       />

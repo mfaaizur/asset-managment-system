@@ -3,27 +3,26 @@ import { createItemColumns } from "./ItemColumn";
 import { useEffect, useState } from "react";
 import { useItem } from "@/hooks/useItem";
 
-export const ItemTable = () => {
+export const ItemTable = ({items}: {items: any}) => {
 
   const columns = createItemColumns();
 
-  const [Items, setItems] = useState<any>([]);
+  // const [Items, setItems] = useState<any>([]);
+  // const { getItem } = useItem();
 
-  const { getItem } = useItem();
+  // const fetchItem = async () => {
+  //   try {
+  //      const data = await getItem();
+  //      console.log(data, "ItemResponse");
+  //      setItems(data || []);
+  //   } catch (error) {
+  //     setItems([]);
+  //   }
+  // };
 
-  useEffect(() => {
-    const fetchItem = async () => {
-      try {
-         const data = await getItem();
-         console.log(data, "ItemResponse");
-         setItems(data || []);
-      } catch (error) {
-        setItems([]);
-      }
-    };
-
-    fetchItem();
-  }, []);
+  // useEffect(() => {
+  //   fetchItem();
+  // }, []);
 
   const handleBatchUpdate = async (updatedRows: any[]) => {
     try {
@@ -39,7 +38,7 @@ export const ItemTable = () => {
     <>
       <DataTable
         columns={columns}
-        data={Items}
+        data={items}
         onBatchUpdate={handleBatchUpdate}
         searchableColumns={['itemName','itemGroupName']} 
       />

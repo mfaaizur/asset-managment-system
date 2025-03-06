@@ -3,27 +3,26 @@ import { createDepartmentColumns } from "./DepartmentColumns";
 import { useEffect, useState } from "react";
 import { useDepartment } from "@/hooks/useDepartment";
 
-export const DepartmentTable = () => {
+export const DepartmentTable = ({departments}: {departments: any}) => {
 
   const columns = createDepartmentColumns();
 
-  const [Department, setDepartment] = useState<any>([]);
+  // const [Department, setDepartment] = useState<any>([]);
+  // const { getDepartment } = useDepartment();
 
-  const { getDepartment } = useDepartment();
+  // const fetchDepartment = async () => {
+  //   try {
+  //      const data = await getDepartment();
+  //      //console.log(data, "employeeresponse");
+  //      setDepartment(data || []);
+  //   } catch (error) {
+  //     setDepartment([]);
+  //   }
+  // };
 
-  useEffect(() => {
-    const fetchDepartment = async () => {
-      try {
-         const data = await getDepartment();
-         //console.log(data, "employeeresponse");
-         setDepartment(data || []);
-      } catch (error) {
-        setDepartment([]);
-      }
-    };
-
-    fetchDepartment();
-  }, []);
+  // useEffect(() => {
+  //   fetchDepartment();
+  // }, []);
 
   const handleBatchUpdate = async (updatedRows: any[]) => {
     try {
@@ -39,7 +38,7 @@ export const DepartmentTable = () => {
     <>
       <DataTable
         columns={columns}
-        data={Department}
+        data={departments}
         onBatchUpdate={handleBatchUpdate}
         searchableColumns={['departmentName']} 
       />

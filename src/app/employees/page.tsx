@@ -5,19 +5,36 @@ import { useModal } from "@/store/features/modal/hooks";
 import AddEmployeeModal from "./AddEmployeeModal";
 import { EmployeesTable } from "./table/EmployeeTable";
 import { useEmployee } from "@/hooks/useEmployee";
+import { useEffect, useState } from "react";
 
 export default function EmployeePage() {
 
   const { activeModal, closeModal, openModal } = useModal();
-  const { addEmployee } = useEmployee();
+  const { addEmployee, getEmployee } = useEmployee();
 
   const handleAdd = async (data: { name: string, departmentId: number, managerId?: number ; }) => {
 
     //console.log(data, "data");
     await addEmployee(data);
-    
+    fetchEmployees();
+
     closeModal();
   };
+
+  const [Employees, setEmployees] = useState<any>([]);
+  const fetchEmployees = async () => {
+    try {
+        const data = await getEmployee();
+        //console.log(data, "employeeresponse");
+        setEmployees(data || []);
+    } catch (error) {
+      setEmployees([]);
+    }
+  };
+
+  useEffect(() => {
+    fetchEmployees();
+  }, []);
 
   return (
     <>
@@ -30,8 +47,8 @@ export default function EmployeePage() {
         onClose={closeModal}
         onSubmit={handleAdd}
       />
-    
-      <EmployeesTable  />
+  
+      <EmployeesTable employees={Employees} />
     </>
   );
 }
