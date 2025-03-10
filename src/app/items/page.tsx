@@ -14,7 +14,7 @@ export default function ItemPage() {
 
   const handleAdd = async (data: { itemName: string, itemGroupId:number ; }) => {
 
-    //console.log(data, "data");
+    //console.log(data, "Itemgroup data");
     await addItem(data);
     fetchItem();
     closeModal();
@@ -25,7 +25,7 @@ export default function ItemPage() {
   const fetchItem = async () => {
     try {
        const data = await getItem();
-       console.log(data, "ItemResponse");
+       //console.log(data, "ItemResponse");
        setItems(data || []);
     } catch (error) {
       setItems([]);

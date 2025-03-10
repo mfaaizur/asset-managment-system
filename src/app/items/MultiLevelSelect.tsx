@@ -1,9 +1,6 @@
 "use client"
  
 import * as React from "react"
- 
- 
- 
 import { cn } from "@/lib/utils"
 import {
   Select,
@@ -22,10 +19,16 @@ interface MenuItem {
   value: string;
   subItems?: MenuItem[];
 }
+
+interface ItemGroups {
+  itemGroupId: number; 
+  groupName: string;
+  subGroups?: ItemGroups[];
+}
  
 // Advanced Select component with subgroup support
 interface AdvancedSelectProps {
-  items: MenuItem[];
+  items: ItemGroups[];
   placeholder?: string;
   onValueChange?: (value: string) => void;
   className?: string;
@@ -37,15 +40,15 @@ export const AdvancedSelect: React.FC<AdvancedSelectProps> = ({
   onValueChange,
   className
 }) => {
-  const renderMenuItems = (menuItems: MenuItem[]) => {
+  const renderMenuItems = (menuItems: ItemGroups[]) => {
     return menuItems.map((item) => {
-      if (item.subItems && item.subItems.length > 0) {
+      if (item.subGroups && item.subGroups.length > 0) {
         return (
-          <SelectGroup key={item.label}>
-            <SelectLabel>{item.label}</SelectLabel>
-            {item.subItems.map((subItem) => (
-              <SelectItem key={subItem.value} value={subItem.value}>
-                {subItem.label}
+          <SelectGroup key={item.itemGroupId}>
+            <SelectLabel>{item.groupName}</SelectLabel>
+            {item.subGroups.map((subGroups) => (
+              <SelectItem key={subGroups.itemGroupId} value={subGroups.itemGroupId.toString()}>
+                {subGroups.groupName}
               </SelectItem>
             ))}
             <SelectSeparator />
@@ -55,8 +58,8 @@ export const AdvancedSelect: React.FC<AdvancedSelectProps> = ({
      
      
       return (
-        <SelectItem key={item.value} value={item.value}>
-          {item.label}
+        <SelectItem key={item.itemGroupId} value={item.itemGroupId.toString()}>
+          {item.groupName}
         </SelectItem>
       )
     })

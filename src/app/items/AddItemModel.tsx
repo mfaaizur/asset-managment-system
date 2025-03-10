@@ -21,9 +21,6 @@ const FormSchema = z.object({
     message: "Item Group is required!",
   }),
 
-  measurementMethod: z.number().min(1, {
-    message: "Item Group is required!",
-  }),
 });
  
 // Define the payload interface
@@ -47,7 +44,7 @@ export default function AddItemModal({ onSubmit, open, onClose }: { onSubmit: (d
     },
   });
    
-  //set manager dropdown
+  //set Item Groups dropdown
   const [ItemGroups, setItemGroups] = useState<any>([]);
   const { getItemGroup } = useItemGroup();
   useEffect(() => {
@@ -55,7 +52,7 @@ export default function AddItemModal({ onSubmit, open, onClose }: { onSubmit: (d
       try {
          const data : ItemGroups[] | undefined = await getItemGroup();
 
-        //console.log(data,'SubgroupData');
+        //console.log(data,'ItemGroups');
         setItemGroups(data || []);
       
       } catch (error) {
@@ -66,30 +63,14 @@ export default function AddItemModal({ onSubmit, open, onClose }: { onSubmit: (d
     fetchGroup();
   }, []);
 
-  const measurementMethodItems = [
-    {
-      label: "Water Quality",
-      value: "water-quality-group",
-      subItems: [
-        { label: "Titration", value: "titration" },
-        { label: "Spectrophotometry", value: "spectrophotometry" },
-        { label: "Electrochemical", value: "electrochemical" }
-      ]
-    },
-    {
-      label: "Field Measurements",
-      value: "field-measurements-group",
-      subItems: [
-        { label: "Handheld Meter", value: "handheld-meter" },
-        { label: "Multiparameter Probe", value: "multiparameter-probe" },
-        { label: "Direct Reading", value: "direct-reading" }
-      ]
-    },
-    { label: "Other", value: "other" }
-  ];
-
+  const handleClose = () => {
+    form.reset();
+    onClose();
+  };
+  
   return (
-    <Dialog open={open} onOpenChange={onClose}>
+    <Dialog open={open} onOpenChange={(isOpen) => !isOpen && handleClose()}>
+    {/* <Dialog open={open} onOpenChange={onClose}> */}
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add New Item</DialogTitle>
@@ -112,7 +93,7 @@ export default function AddItemModal({ onSubmit, open, onClose }: { onSubmit: (d
               )}
             />
  
-            <FormField
+            {/* <FormField
               control={form.control}
               name="itemGroupId"
               render={({ field }) => (
@@ -135,20 +116,19 @@ export default function AddItemModal({ onSubmit, open, onClose }: { onSubmit: (d
                   <FormMessage />
                 </FormItem>
               )}
-            />
-
+            /> */}
 
             <FormField
                 control={form.control}
-                name="measurementMethod"
+                name="itemGroupId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Measurement Method</FormLabel>
+                    <FormLabel>Item Group</FormLabel>
                     <FormControl>
                       <AdvancedSelect
-                        items={measurementMethodItems}
-                        placeholder="Select Measurement Method"
-                        onValueChange={(value) => field.onChange(value)}
+                        items={ItemGroups}
+                        placeholder="Select a Group"
+                        onValueChange={(value) => field.onChange(Number(value))}
                       />
                     </FormControl>
                     <FormMessage />
