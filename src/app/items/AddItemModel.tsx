@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { useEffect, useState } from "react";
 import { useItemGroup } from "@/hooks/useItemGroup";
+import { AdvancedSelect } from "./MultiLevelSelect";
 
 // Define the form schema
 const FormSchema = z.object({
@@ -17,6 +18,10 @@ const FormSchema = z.object({
   }),
 
   itemGroupId: z.number().min(1, {
+    message: "Item Group is required!",
+  }),
+
+  measurementMethod: z.number().min(1, {
     message: "Item Group is required!",
   }),
 });
@@ -61,6 +66,27 @@ export default function AddItemModal({ onSubmit, open, onClose }: { onSubmit: (d
     fetchGroup();
   }, []);
 
+  const measurementMethodItems = [
+    {
+      label: "Water Quality",
+      value: "water-quality-group",
+      subItems: [
+        { label: "Titration", value: "titration" },
+        { label: "Spectrophotometry", value: "spectrophotometry" },
+        { label: "Electrochemical", value: "electrochemical" }
+      ]
+    },
+    {
+      label: "Field Measurements",
+      value: "field-measurements-group",
+      subItems: [
+        { label: "Handheld Meter", value: "handheld-meter" },
+        { label: "Multiparameter Probe", value: "multiparameter-probe" },
+        { label: "Direct Reading", value: "direct-reading" }
+      ]
+    },
+    { label: "Other", value: "other" }
+  ];
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
@@ -110,6 +136,25 @@ export default function AddItemModal({ onSubmit, open, onClose }: { onSubmit: (d
                 </FormItem>
               )}
             />
+
+
+            <FormField
+                control={form.control}
+                name="measurementMethod"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Measurement Method</FormLabel>
+                    <FormControl>
+                      <AdvancedSelect
+                        items={measurementMethodItems}
+                        placeholder="Select Measurement Method"
+                        onValueChange={(value) => field.onChange(value)}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
  
             <Button type="submit">Submit</Button>
           </form>
