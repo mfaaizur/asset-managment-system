@@ -13,7 +13,7 @@ import {
     AlertDialogTrigger,
   } from "@/components/ui/alert-dialog";
   
-const AssetTableActions = ({ row, refreshTable }: any) => {
+const AssetTableActions = ({ row, fetchActiveAsssets }: any) => {
   const { returnAsset } = useAsset();
 
   const handleDeallocate = async () => {
@@ -21,7 +21,7 @@ const AssetTableActions = ({ row, refreshTable }: any) => {
     //console.log(`Action triggered for item with AssetID: ${row.assetId}` );
     await returnAsset(parseInt(`${row.assetId}`));
 
-    refreshTable();
+    fetchActiveAsssets();
   };
 
   return (
@@ -58,4 +58,3 @@ const AssetTableActions = ({ row, refreshTable }: any) => {
 };
 
 export default AssetTableActions;
-

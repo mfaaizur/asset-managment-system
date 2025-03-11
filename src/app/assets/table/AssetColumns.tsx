@@ -5,7 +5,7 @@ import { DESTRUCTION } from "dns";
 import AssetTableActions from "./AssetTableActions";
 
 export const createAssetColumns = (
-  refreshTable: () => void
+  fetchActiveAsssets: () => void
 ): ColumnDef<any>[] => [
   {
     accessorKey: "employeeName",
@@ -33,10 +33,8 @@ export const createAssetColumns = (
     id: "actions",
     header: "Actions",
     cell: ({ row }) => (
-      <AssetTableActions row={row.original} refreshTable={refreshTable} />
+      <AssetTableActions row={row.original} fetchActiveAsssets={fetchActiveAsssets} />
       //<Button onClick={() => alert(`Payment ID: ${row.original.assetId}`)}>Deallocate</Button>
     ),
   },
 ];
-
-
