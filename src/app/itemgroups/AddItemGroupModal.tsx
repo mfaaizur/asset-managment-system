@@ -58,9 +58,13 @@ export default function AddItemGroupModal({ onSubmit, open, onClose }: { onSubmi
     fetchGroup();
   }, []);
 
+  const handleClose = () => {
+    form.reset();
+    onClose();
+  };
 
   return (
-    <Dialog open={open} onOpenChange={onClose}>
+    <Dialog open={open} onOpenChange={(isOpen) => !isOpen && handleClose()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add New Item Group</DialogTitle>

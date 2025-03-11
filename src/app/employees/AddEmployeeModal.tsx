@@ -92,8 +92,13 @@ export default function AddEmployeeModal({ onSubmit, open, onClose }: { onSubmit
     fetchDepartments();
   }, []);
 
+  const handleClose = () => {
+    form.reset();
+    onClose();
+  };
+
   return (
-    <Dialog open={open} onOpenChange={onClose}>
+    <Dialog open={open} onOpenChange={(isOpen) => !isOpen && handleClose()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add New Employee</DialogTitle>

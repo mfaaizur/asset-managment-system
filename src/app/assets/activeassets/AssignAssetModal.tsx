@@ -93,8 +93,13 @@ export default function AssignAssetModal({ onSubmit, open, onClose }: { onSubmit
     fetchItems();
   }, []);
 
+  const handleClose = () => {
+    form.reset();
+    onClose();
+  };
+
   return (
-    <Dialog open={open} onOpenChange={onClose}>
+    <Dialog open={open} onOpenChange={(isOpen) => !isOpen && handleClose()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Allocate Asset</DialogTitle>

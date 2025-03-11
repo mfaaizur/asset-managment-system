@@ -46,9 +46,9 @@ export const apiPost = async <T>(
   init?: RequestInit
 ): Promise<T> => {
   const response = await apiFetch(path, {
+    ...init,
     method: "POST",
-    body: JSON.stringify(data),
-    
+    body: JSON.stringify(data)
   });
 
   // if (!response.ok) {

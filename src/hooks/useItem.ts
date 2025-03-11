@@ -5,6 +5,7 @@ interface UseItemHook {
   addItem: (data: any) => Promise<boolean>;
   getItem: () => Promise<Item[] | undefined>;
   getUnassignedItems: () => Promise<Item[] | undefined>;
+  printItem: (data: any) => Promise<boolean>;
 }
 
   type Item = {
@@ -72,10 +73,33 @@ export const useItem = (): UseItemHook => {
     }
   };
 
+  const printItem = async (itemId : number): Promise<boolean> => {
+      try {
+          const response: Response = await apiPost("/Print/PrintItem", itemId);
+          console.log(response,"Print response")
+  
+        toast({
+          variant: "success",
+          description: "Print command send to the printer.",
+        });
+  
+        return true;
+  
+      } catch (error) {
+          toast({
+              variant: "error",
+              description: "Error on printing! Try again.",
+            });
+        return false;
+      }
+  };
+  
+
   return {
     addItem,
     getItem,
     getUnassignedItems,
+    printItem,
   };
   
 };

@@ -27,8 +27,13 @@ export default function AddDepartmentModal({ onSubmit, open, onClose }: { onSubm
     },
   });
  
+  const handleClose = () => {
+    form.reset();
+    onClose();
+  };
+  
   return (
-    <Dialog open={open} onOpenChange={onClose}>
+    <Dialog open={open} onOpenChange={(isOpen) => !isOpen && handleClose()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add New Department</DialogTitle>
