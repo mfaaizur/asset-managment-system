@@ -15,7 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Payment } from "./test-columns";
+import { Payment, Transaction, transactionColumns } from "./test-columns";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -72,10 +72,13 @@ export function DataTable<TData, TValue>({
                 {row.getIsExpanded() && (
                   <TableRow>
                     <TableCell colSpan={columns.length}>
-                      <div className="p-4">
-                        {/* Expanded content */}
-                        <h4 className="font-semibold">Payment Details</h4>
-                        <p>{(row.original as Payment).description}</p>
+                      <div className="p-4 bg-gray-50">
+                        <h4 className="font-semibold mb-2">Transactions</h4>
+                        {/* Nested table */}
+                        <DataTable
+                          columns={transactionColumns}
+                          data={(row.original as Payment).transactions}
+                        />
                       </div>
                     </TableCell>
                   </TableRow>
