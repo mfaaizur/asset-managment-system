@@ -4,25 +4,20 @@ import { ColumnDef } from "@tanstack/react-table";
 import { Button } from "@/components/ui/Button";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
-// Define the nested transaction type
-export type Transaction = {
-  transactionId: string;
-  date: string;
-  amount: number;
-  type: "credit" | "debit";
-};
+export type itemGroup = {
+  itemGroupId: number,
+  groupName : string,
+  subGroups: subGroup[]
+}
 
-// Define the payment type with nested transactions
-export type Payment = {
-  id: string;
-  amount: number;
-  status: "pending" | "processing" | "success" | "failed";
-  email: string;
-  transactions: Transaction[]; // Nested data for the expanded table
-};
+export type subGroup = {
+  itemGroupId: number,
+  groupName : string,
+  subGroups: subGroup[]
+}
 
 // Columns for the main table
-export const columns: ColumnDef<Payment>[] = [
+export const columns: ColumnDef<itemGroup>[] = [
   {
     id: "expander",
     header: () => null,
@@ -42,80 +37,23 @@ export const columns: ColumnDef<Payment>[] = [
     ),
   },
   {
-    accessorKey: "id",
+    accessorKey: "itemGroupId",
     header: "ID",
   },
   {
-    accessorKey: "amount",
-    header: "Amount",
-    cell: ({ row }) => {
-      const amount = parseFloat(row.getValue("amount"));
-      const formatted = new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-      }).format(amount);
-      return <div className="text-right font-medium">{formatted}</div>;
-    },
-  },
-  {
-    accessorKey: "status",
-    header: "Status",
-  },
-  {
-    accessorKey: "email",
-    header: "Email",
-  },
-  {
-    id: "actions",
-    header: "Actions",
-    cell: ({ row }) => {
-      const payment = row.original;
-      return (
-        <div className="flex space-x-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => alert(`Editing payment ${payment.id}`)}
-          >
-            Edit
-          </Button>
-          <Button
-            variant="destructive"
-            size="sm"
-            onClick={() => alert(`Deleting payment ${payment.id}`)}
-          >
-            Delete
-          </Button>
-        </div>
-      );
-    },
+    accessorKey: "groupName",
+    header: "Group Name",
   },
 ];
 
-// Columns for the nested transactions table
-export const transactionColumns: ColumnDef<Transaction>[] = [
+// Columns for the nested subgroup table
+export const subGroupColumns: ColumnDef<subGroup>[] = [
   {
-    accessorKey: "transactionId",
-    header: "Transaction ID",
+    accessorKey: "itemGroupId",
+    header: "ID",
   },
   {
-    accessorKey: "date",
-    header: "Date",
-  },
-  {
-    accessorKey: "amount",
-    header: "Amount",
-    cell: ({ row }) => {
-      const amount = parseFloat(row.getValue("amount"));
-      const formatted = new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-      }).format(amount);
-      return <div className="text-right">{formatted}</div>;
-    },
-  },
-  {
-    accessorKey: "type",
-    header: "Type",
+    accessorKey: "groupName",
+    header: "Group Name",
   },
 ];

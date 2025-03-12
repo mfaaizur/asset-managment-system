@@ -15,7 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Payment, Transaction, transactionColumns } from "./test-columns";
+import { itemGroup, subGroup, subGroupColumns } from "./test-columns";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -73,11 +73,11 @@ export function DataTable<TData, TValue>({
                   <TableRow>
                     <TableCell colSpan={columns.length}>
                       <div className="p-4 bg-gray-50">
-                        <h4 className="font-semibold mb-2">Transactions</h4>
+                        <h4 className="font-semibold mb-2">Sub Group</h4>
                         {/* Nested table */}
                         <DataTable
-                          columns={transactionColumns}
-                          data={(row.original as Payment).transactions}
+                          columns={subGroupColumns}
+                          data={(row.original as itemGroup).subGroups}
                         />
                       </div>
                     </TableCell>
