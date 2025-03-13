@@ -53,6 +53,7 @@ interface DataTableProps<TData, TValue> {
   onBatchUpdate?: (updatedRows: TData[]) => Promise<void>;
   searchableColumns?: string[];
   noDataMessage?:string
+  showPagination?:boolean
 }
 
 export function DataTable<TData, TValue>({
@@ -63,7 +64,8 @@ export function DataTable<TData, TValue>({
   editConfig = {},
   onBatchUpdate,
   searchableColumns = [],
-  noDataMessage="No data available."
+  noDataMessage="No data available.",
+  showPagination = true
 }: DataTableProps<TData, TValue>) {
   const [pageSize, setPageSize] = useState(initialPageSize);
   const [isUpdating, setIsUpdating] = useState(false);
@@ -289,6 +291,7 @@ export function DataTable<TData, TValue>({
                                 <DataTable
                                     columns={subGroupColumns}
                                     data={(row.original as itemGroup).subGroups}
+                                    showPagination={false}
                                 />
                                 </div>
                             </TableCell>
@@ -308,73 +311,77 @@ export function DataTable<TData, TValue>({
                 )}
               </TableBody>
             </Table>
+            
 
             {/* Footer with Pagination and Save Button */}
-            <div className="flex items-center justify-between px-4 py-2 bg-gray-50 dark:bg-gray-700 border-t">
-              <div className="flex items-center space-x-4">
-                {/* Pagination Controls */}
-                <div className="flex items-center space-x-2">
-                  <span className="text-sm text-foreground dark:text-foreground-dark">
-                    Rows per page
-                  </span>
-                  <Select
-                    value={pageSize.toString()}
-                    onValueChange={(value) => {
-                      const newPageSize = Number(value);
-                      setPageSize(newPageSize);
-                      table.setPageSize(newPageSize);
-                    }}
-                  >
-                    <SelectTrigger className="h-8 w-[70px]">
-                      <SelectValue placeholder={pageSize.toString()} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {[5, 10, 20, 30, 40, 50].map((size) => (
-                        <SelectItem key={size} value={size.toString()}>
-                          {size}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <span className="text-sm text-foreground dark:text-foreground-dark ml-4">
-                    Page {table.getState().pagination.pageIndex + 1} of{" "}
-                    {table.getPageCount()}
-                  </span>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => table.previousPage()}
-                    disabled={!table.getCanPreviousPage()}
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => table.nextPage()}
-                    disabled={!table.getCanNextPage()}
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </Button>
+            {showPagination  && (
+                <div className="flex items-center justify-between px-4 py-2 bg-gray-50 dark:bg-gray-700 border-t">
+                <div className="flex items-center space-x-4">
+                    {/* Pagination Controls */}
+                    <div className="flex items-center space-x-2">
+                    <span className="text-sm text-foreground dark:text-foreground-dark">
+                        Rows per page
+                    </span>
+                    <Select
+                        value={pageSize.toString()}
+                        onValueChange={(value) => {
+                        const newPageSize = Number(value);
+                        setPageSize(newPageSize);
+                        table.setPageSize(newPageSize);
+                        }}
+                    >
+                        <SelectTrigger className="h-8 w-[70px]">
+                        <SelectValue placeholder={pageSize.toString()} />
+                        </SelectTrigger>
+                        <SelectContent>
+                        {[5, 10, 20, 30, 40, 50].map((size) => (
+                            <SelectItem key={size} value={size.toString()}>
+                            {size}
+                            </SelectItem>
+                        ))}
+                        </SelectContent>
+                    </Select>
+                    <span className="text-sm text-foreground dark:text-foreground-dark ml-4">
+                        Page {table.getState().pagination.pageIndex + 1} of{" "}
+                        {table.getPageCount()}
+                    </span>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => table.previousPage()}
+                        disabled={!table.getCanPreviousPage()}
+                    >
+                        <ChevronLeft className="h-4 w-4" />
+                    </Button>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => table.nextPage()}
+                        disabled={!table.getCanNextPage()}
+                    >
+                        <ChevronRight className="h-4 w-4" />
+                    </Button>
+                    </div>
                 </div>
-              </div>
 
-              {/* Save Button */}
-              {(hasSelectedRows || hasEdits) && (
-                <div className="flex items-center space-x-2">
-                  <span className="text-sm text-foreground dark:text-foreground-dark">
-                    {table.getSelectedRowModel().rows.length} rows selected
-                  </span>
-                  <Button
-                    onClick={handleBatchSave}
-                    disabled={isUpdating || !hasEdits || !hasSelectedRows}
-                  >
-                    {isUpdating ? <Spinner /> : null}
-                    Save Changes
-                  </Button>
+                {/* Save Button */}
+                {(hasSelectedRows || hasEdits) && (
+                    <div className="flex items-center space-x-2">
+                    <span className="text-sm text-foreground dark:text-foreground-dark">
+                        {table.getSelectedRowModel().rows.length} rows selected
+                    </span>
+                    <Button
+                        onClick={handleBatchSave}
+                        disabled={isUpdating || !hasEdits || !hasSelectedRows}
+                    >
+                        {isUpdating ? <Spinner /> : null}
+                        Save Changes
+                    </Button>
+                    </div>
+                )}
                 </div>
-              )}
-            </div>
+             )}
+
           </>
         )}
       </div>
