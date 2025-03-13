@@ -1,11 +1,11 @@
-import { DataTable } from "@/components/ui/datatable";
-import { createItemGroupColumns } from "./ItemGroupColumn";
+import { DataTable } from "./ItemGroupDatatable";
+import { itemGroupcolumns } from "./ItemGroupColumn";
 import { useEffect, useState } from "react";
 import { useItemGroup } from "@/hooks/useItemGroup";
 
 export const ItemGroupTable = ({itemGroup}: {itemGroup: any}) => {
 
-  const columns = createItemGroupColumns();
+  // const columns = createItemGroupColumns();
 
   // const [ItemGroup, setItemGroup] = useState<any>([]);
   // const { getItemGroup } = useItemGroup();
@@ -37,7 +37,7 @@ export const ItemGroupTable = ({itemGroup}: {itemGroup: any}) => {
   return (
     <>
       <DataTable
-        columns={columns}
+        columns={itemGroupcolumns}
         data={itemGroup}
         onBatchUpdate={handleBatchUpdate}
         searchableColumns={['groupName']} 

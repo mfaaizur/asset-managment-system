@@ -48,9 +48,6 @@ export default function ItemGroupPage() {
       />
     
       <ItemGroupTable itemGroup={ItemGroup} />
-
-      {/* Test table */}
-      {/* <TestTable  /> */}
       
     </>
   );
