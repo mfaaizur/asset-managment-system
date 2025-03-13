@@ -19,35 +19,34 @@ export type subGroup = {
 // Columns for the main table
 export const itemGroupcolumns: ColumnDef<itemGroup>[] = [
   {
-    id: "expander",
-    header: () => null,
-    cell: ({ row }) => (
-      (row.original as any).subGroups?.length > 0 && (
-
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={() => row.toggleExpanded()}
-        aria-label={row.getIsExpanded() ? "Collapse row" : "Expand row"}
-      >
-        {row.getIsExpanded() ? (
-          <ChevronUp className="h-4 w-4" />
-        ) : (
-          <ChevronDown className="h-4 w-4" />
-        )}
-      </Button>
-
-      )
-
-    ),
-  },
-  {
     accessorKey: "itemGroupId",
     header: "ID",
   },
   {
     accessorKey: "groupName",
     header: "Group Name",
+  },
+  {
+    id: "expander",
+    header: () => null,
+    cell: ({ row }) => (
+
+      (row.original as any).subGroups?.length > 0 && (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => row.toggleExpanded()}
+          aria-label={row.getIsExpanded() ? "Collapse row" : "Expand row"}
+        >
+          {row.getIsExpanded() ? (
+            <ChevronUp className="h-4 w-4" />
+          ) : (
+            <ChevronDown className="h-4 w-4" />
+          )}
+        </Button>
+      )
+
+    ),
   },
 ];
 
