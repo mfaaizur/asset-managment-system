@@ -5,6 +5,7 @@ import { error } from "console";
 interface UseAssetHook {
   getEmployeeAsset: () => Promise<EmployeeAsset[] | undefined>;
   getActiveAsset: () => Promise<ActiveAsset[] | undefined>;
+  getItemHistory: (data: any) => Promise<ItemHistory | undefined>;
   assignAsset: (data: any) => Promise<boolean>;
   returnAsset: (data: any) => Promise<boolean>;
 }
@@ -24,6 +25,15 @@ interface UseAssetHook {
     employeeName: string,
     itemName: string,
     assignedDate: string
+  }
+
+  type ItemHistory = {
+    itemId: number,
+    itemName: string,
+    itemCode: string,
+    itemGroupName: string,
+    employeeAsset:{assetId: number, employeeId:number, employeeName:string, department:string, assignedDate: string, returnDate:string, status:string } []
+
   }
   
 
@@ -57,6 +67,22 @@ export const useAsset = (): UseAssetHook => {
       toast({
         variant: "error",
         description: "Error on Get Active Asset.",
+      });
+      return undefined;
+    }
+  };
+
+  const getItemHistory = async (itemId : string): Promise<ItemHistory | undefined> => {
+    try {
+      const { response }: { response: ItemHistory } = await apiGet(`/EmployeeAsset/${itemId}/history`);
+
+      //console.log(response, "GetItemHistory");
+      return response;
+      
+    } catch (error) {
+      toast({
+        variant: "error",
+        description: "Error on Get Item History.",
       });
       return undefined;
     }
@@ -108,6 +134,7 @@ export const useAsset = (): UseAssetHook => {
   return {
     getEmployeeAsset,
     getActiveAsset,
+    getItemHistory,
     assignAsset,
     returnAsset,
   };
