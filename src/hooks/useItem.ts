@@ -73,9 +73,9 @@ export const useItem = (): UseItemHook => {
     }
   };
 
-  const printItem = async (itemId : number): Promise<boolean> => {
+  const printItem = async (payload : any): Promise<boolean> => {
       try {
-          const response: Response = await apiPost("/Print/PrintItem", itemId);
+          const response: Response = await apiPost("/Print/PrintItem", payload);
           console.log(response,"Print response")
   
         toast({

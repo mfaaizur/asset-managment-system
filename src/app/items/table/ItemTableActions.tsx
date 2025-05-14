@@ -12,16 +12,16 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
   } from "@/components/ui/alert-dialog";
-  
+
 const ItemTableActions = ({ row }: any) => {
 
   const { printItem } = useItem();
 
   const handlePrint = async () => {
 
-    console.log(`Action triggered for item with ItemID: ${row.itemId}` );
+    // console.log(`Action triggered for item with ItemID: ${row.itemId}` );
 
-    await printItem(parseInt(`${row.itemId}`));
+    await printItem({itemId: parseInt(`${row.itemId}`)});
 
   };
 
